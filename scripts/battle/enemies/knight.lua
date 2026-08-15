@@ -34,8 +34,8 @@ function Dummy:init()
 
     -- Check text (automatically has "ENEMY NAME - " at the start)
     self.check = {
-        "* You tried to check the enemy.",
-        "* But you couldn't learn anything.",
+        " You tried to check the enemy.",
+        " But you couldn't learn anything.",
     }
 
     -- Text randomly displayed at the bottom of the screen each turn
