@@ -9,7 +9,7 @@ function Dummy:init()
     -- Battle music ("battle" is rude buster)
     self.music = "knightbattle1demo"
     -- Enables the purple grid battle background
-    self.background = true
+    self.background = false
 
     -- Add the dummy enemy to the encounter
     self:addEnemy("knight")

@@ -3,6 +3,10 @@ local Dummy, super = Class(EnemyBattler)
 function Dummy:init()
     super.init(self)
 
+
+
+
+    
     -- Enemy name
     self.name = "The Roaring Knight"
     -- Sets the actor, which handles the enemy's sprites (see scripts/data/actors/dummy.lua)
@@ -35,7 +39,7 @@ function Dummy:init()
     -- Check text (automatically has "ENEMY NAME - " at the start)
     self.check = {
         " You tried to check the enemy.",
-        " But you couldn't learn anything.",
+        "* But you couldn't learn anything.",
     }
 
     -- Text randomly displayed at the bottom of the screen each turn

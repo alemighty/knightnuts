@@ -17,7 +17,7 @@
     "chapter": 3,
 
     // The map that you start in when first starting the project.
-    "map": "room1",
+    "map": "chapter_select",
 
     // The party. The first character is the player.
     "party": ["kris", "susie", "ralsei"],
@@ -62,6 +62,17 @@
     "config": {
         "kristal": {
             // End of config
+        },
+        "obscurachapters": {
+            "include_example": true,
+            "interactable_while_fading": true,
+            "chapters": [
+                {
+                    "image": "chapters/ch1",
+                    "name": "Knight Fight",
+                    "sound": "knightbattle1demo"
+                }
+            ]
         }
     },
 

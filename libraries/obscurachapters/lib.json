@@ -1,0 +1,40 @@
+{
+    "id":"obscurachapters",
+    "config": {
+        "include_example": true,
+        "interactable_while_fading": true,
+        "chapters": [
+            {
+                "image": "chapters/ch1",
+                "name": "The Beginning",
+                "sound": "bluh"
+            },
+            {
+                "image": "chapters/ch2",
+                "name": "A Cyber's World",
+                "sound": "queen_bitcrushed_hoot"
+            },
+            {
+                "image": "chapters/ch3",
+                "name": "Late Night",
+                "sound": "queen_bitcrushed_hoot"
+                
+            },
+            {
+                "image": "chapters/ch4",
+                "name": "Prophecy",
+                "sound": "queen_bitcrushed_hoot"
+            }
+            
+
+             ,{
+                "image": "chapters/ch5",
+                "name": "Festival Day",
+                "sound": "queen_bitcrushed_hoot",
+                "unlocked": true
+            }
+
+          
+        ]
+    }
+}
