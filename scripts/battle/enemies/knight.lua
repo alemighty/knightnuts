@@ -25,11 +25,25 @@ function Dummy:init()
     -- Mercy given when sparing this enemy before its spareable (20% for basic enemies)
     self.spare_points = 0
 
-    -- List of possible wave ids, randomly picked each turn
+    -- The Knight's attacks (scripts/battle/waves/knight). See getNextWaves below for the order.
     self.waves = {
-        "roundy",
-        "aiming"
+        "knight/quickdraw",
+        "knight/fault_line",
+        "knight/gauntlet",
+        "knight/event_horizon",
+        "knight/constellation",
+        "knight/duel",
+        "knight/blade_garden",
+        "knight/midnight",
+        "knight/colossus",
+        "knight/the_stare",
+        "knight/skyfall",
+        "knight/rewind",
+        "knight/ricochet",
+        "knight/echoes",
+        "knight/dark_fountain"
     }
+    self.wave_queue = {}
 
     -- Dialogue randomly displayed in the enemy's speech bubble
     self.dialogue = {
@@ -59,6 +73,22 @@ function Dummy:init()
     -- Register party act with Ralsei called "Tell Story"
     -- (second argument is description, usually empty)
     self:registerAct("Tell Story", "", {"ralsei"})
+end
+
+--- Shuffles the attacks like a deck of cards: every one of them comes up before any of them comes back.
+function Dummy:getNextWaves()
+    if self.wave_override then
+        return super.getNextWaves(self)
+    end
+    if #self.wave_queue == 0 then
+        self.wave_queue = TableUtils.shuffle(TableUtils.copy(self.waves))
+        -- the last one of the old deck shouldn't open the new one (attacks are taken from the end)
+        if self.wave_queue[#self.wave_queue] == self.last_wave then
+            table.insert(self.wave_queue, 1, table.remove(self.wave_queue))
+        end
+    end
+    self.last_wave = table.remove(self.wave_queue)
+    return { self.last_wave }
 end
 
 function Dummy:onAct(battler, name)

@@ -70,7 +70,8 @@
                 {
                     "image": "chapters/ch1",
                     "name": "Knight Fight",
-                    "sound": "knightbattle1demo"
+                    "sound": "knightbattle1demo",
+                    "map": "room2"
                 }
             ]
         }
